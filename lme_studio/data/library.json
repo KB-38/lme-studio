@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "substituents": [
+    {
+      "id": "methyl",
+      "name": "甲基",
+      "nameEn": "Methyl",
+      "formula": "CH3",
+      "category": "alkyl",
+      "description": "最简单的烷基取代基",
+      "atoms": 4,
+      "smiles": "*C"
+    },
+    {
+      "id": "ethyl",
+      "name": "乙基",
+      "nameEn": "Ethyl",
+      "formula": "C2H5",
+      "category": "alkyl",
+      "description": "构象灵活的碳链",
+      "atoms": 7,
+      "smiles": "*CC"
+    },
+    {
+      "id": "isopropyl",
+      "name": "异丙基",
+      "nameEn": "Isopropyl",
+      "formula": "C3H7",
+      "category": "alkyl",
+      "description": "支链烷基",
+      "atoms": 10,
+      "smiles": "*C(C)C"
+    },
+    {
+      "id": "tert-butyl",
+      "name": "叔丁基",
+      "nameEn": "tert-Butyl",
+      "formula": "C4H9",
+      "category": "alkyl",
+      "description": "大位阻烷基",
+      "atoms": 13,
+      "smiles": "*C(C)(C)C"
+    },
+    {
+      "id": "cyclopropyl",
+      "name": "环丙基",
+      "nameEn": "Cyclopropyl",
+      "formula": "C3H5",
+      "category": "alkyl",
+      "description": "三元脂环",
+      "atoms": 8,
+      "smiles": "*C1CC1"
+    },
+    {
+      "id": "phenyl",
+      "name": "苯基",
+      "nameEn": "Phenyl",
+      "formula": "C6H5",
+      "category": "aryl",
+      "description": "最常用的芳基",
+      "atoms": 11,
+      "smiles": "*c1ccccc1"
+    },
+    {
+      "id": "benzyl",
+      "name": "苄基",
+      "nameEn": "Benzyl",
+      "formula": "C7H7",
+      "category": "aryl",
+      "description": "亚甲基连接的苯基",
+      "atoms": 14,
+      "smiles": "*Cc1ccccc1"
+    },
+    {
+      "id": "naphthalen-1-yl",
+      "name": "1-萘基",
+      "nameEn": "1-Naphthyl",
+      "formula": "C10H7",
+      "category": "aryl",
+      "description": "稠合双环芳基",
+      "atoms": 17,
+      "smiles": "*c1ccc2ccccc2c1"
+    },
+    {
+      "id": "fluoro",
+      "name": "氟基",
+      "nameEn": "Fluoro",
+      "formula": "F",
+      "category": "halogen",
+      "description": "最小、电负性最高的卤素",
+      "atoms": 1,
+      "smiles": "*F"
+    },
+    {
+      "id": "chloro",
+      "name": "氯基",
+      "nameEn": "Chloro",
+      "formula": "Cl",
+      "category": "halogen",
+      "description": "常见的卤素取代基",
+      "atoms": 1,
+      "smiles": "*Cl"
+    },
+    {
+      "id": "bromo",
+      "name": "溴基",
+      "nameEn": "Bromo",
+      "formula": "Br",
+      "category": "halogen",
+      "description": "常用于偶联反应",
+      "atoms": 1,
+      "smiles": "*Br"
+    },
+    {
+      "id": "iodo",
+      "name": "碘基",
+      "nameEn": "Iodo",
+      "formula": "I",
+      "category": "halogen",
+      "description": "高极化率卤素",
+      "atoms": 1,
+      "smiles": "*I"
+    },
+    {
+      "id": "hydroxyl",
+      "name": "羟基",
+      "nameEn": "Hydroxyl",
+      "formula": "OH",
+      "category": "oxygen",
+      "description": "经典氢键供体/受体",
+      "atoms": 2,
+      "smiles": "*O"
+    },
+    {
+      "id": "methoxy",
+      "name": "甲氧基",
+      "nameEn": "Methoxy",
+      "formula": "CH3O",
+      "category": "oxygen",
+      "description": "给电子含氧取代基",
+      "atoms": 5,
+      "smiles": "*OC"
+    },
+    {
+      "id": "ethoxy",
+      "name": "乙氧基",
+      "nameEn": "Ethoxy",
+      "formula": "C2H5O",
+      "category": "oxygen",
+      "description": "较柔性的烷氧基",
+      "atoms": 8,
+      "smiles": "*OCC"
+    },
+    {
+      "id": "carboxyl",
+      "name": "羧基",
+      "nameEn": "Carboxyl",
+      "formula": "COOH",
+      "category": "oxygen",
+      "description": "酸性官能团",
+      "atoms": 4,
+      "smiles": "*C(=O)O"
+    },
+    {
+      "id": "acetyl",
+      "name": "乙酰基",
+      "nameEn": "Acetyl",
+      "formula": "C2H3O",
+      "category": "oxygen",
+      "description": "羰基甲基",
+      "atoms": 6,
+      "smiles": "*C(=O)C"
+    },
+    {
+      "id": "formyl",
+      "name": "甲酰基",
+      "nameEn": "Formyl",
+      "formula": "CHO",
+      "category": "oxygen",
+      "description": "醛基",
+      "atoms": 3,
+      "smiles": "*C=O"
+    },
+    {
+      "id": "hydroxymethyl",
+      "name": "羟甲基",
+      "nameEn": "Hydroxymethyl",
+      "formula": "CH3O",
+      "category": "oxygen",
+      "description": "带羟基的苄位碳",
+      "atoms": 5,
+      "smiles": "*CO"
+    },
+    {
+      "id": "trifluoromethoxy",
+      "name": "三氟甲氧基",
+      "nameEn": "Trifluoromethoxy",
+      "formula": "CF3O",
+      "category": "fluoro",
+      "description": "强吸电子含氟烷氧基",
+      "atoms": 5,
+      "smiles": "*OC(F)(F)F"
+    },
+    {
+      "id": "trifluoromethyl",
+      "name": "三氟甲基",
+      "nameEn": "Trifluoromethyl",
+      "formula": "CF3",
+      "category": "fluoro",
+      "description": "代谢稳定性常用的含氟基团",
+      "atoms": 4,
+      "smiles": "*C(F)(F)F"
+    },
+    {
+      "id": "difluoromethyl",
+      "name": "二氟甲基",
+      "nameEn": "Difluoromethyl",
+      "formula": "CHF2",
+      "category": "fluoro",
+      "description": "弱氢键供体含氟基团",
+      "atoms": 4,
+      "smiles": "*C(F)F"
+    },
+    {
+      "id": "fluoromethyl",
+      "name": "氟甲基",
+      "nameEn": "Fluoromethyl",
+      "formula": "CH2F",
+      "category": "fluoro",
+      "description": "单氟代甲基",
+      "atoms": 4,
+      "smiles": "*CF"
+    },
+    {
+      "id": "amino",
+      "name": "氨基",
+      "nameEn": "Amino",
+      "formula": "NH2",
+      "category": "nitrogen",
+      "description": "基础含氮官能团",
+      "atoms": 3,
+      "smiles": "*N"
+    },
+    {
+      "id": "dimethylamino",
+      "name": "二甲氨基",
+      "nameEn": "Dimethylamino",
+      "formula": "C2H6N",
+      "category": "nitrogen",
+      "description": "给电子叔胺基",
+      "atoms": 9,
+      "smiles": "*N(C)C"
+    },
+    {
+      "id": "cyano",
+      "name": "氰基",
+      "nameEn": "Cyano",
+      "formula": "CN",
+      "category": "nitrogen",
+      "description": "线性强吸电子基",
+      "atoms": 2,
+      "smiles": "*C#N"
+    },
+    {
+      "id": "nitro",
+      "name": "硝基",
+      "nameEn": "Nitro",
+      "formula": "NO2",
+      "category": "nitrogen",
+      "description": "强吸电子硝基",
+      "atoms": 3,
+      "smiles": "*[N+](=O)[O-]"
+    },
+    {
+      "id": "vinyl",
+      "name": "乙烯基",
+      "nameEn": "Vinyl",
+      "formula": "C2H3",
+      "category": "other",
+      "description": "可聚合碳碳双键",
+      "atoms": 5,
+      "smiles": "*C=C"
+    },
+    {
+      "id": "ethynyl",
+      "name": "乙炔基",
+      "nameEn": "Ethynyl",
+      "formula": "C2H",
+      "category": "other",
+      "description": "可点击化学的端炔",
+      "atoms": 3,
+      "smiles": "*C#C"
+    }
+  ]
+}

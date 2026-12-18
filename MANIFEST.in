@@ -1,0 +1,8 @@
+include LICENSE
+include README.md
+include THIRD_PARTY_NOTICES.md
+include requirements.txt
+recursive-include lme_studio/data *.json *.lme
+recursive-include lme_studio/examples *.xyz
+recursive-include lme_studio/static *.html *.css *.js *.svg
+recursive-include docs/screenshots *.png

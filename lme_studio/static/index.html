@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LME Studio：可视化地规划 LME 分子取代基替换，预览三维结构，导出并运行工作流。">
+  <meta name="color-scheme" content="light">
+  <title>LME Studio · 分子取代基工作台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7m-8.5 0 .8 12.5h9.4L18.5 7M10 11v5m4-5v5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.6 12 8 5.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m5 16.5-.8 3.8 3.8-.8L18.6 8.9l-3-3L5 16.5Z"/><path d="m14.5 6.9 3 3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.7 2.7 0 0 1 5.2.9c0 1.9-2.7 2.1-2.7 4M12 17.2v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m0 0 5.5-5.5M5 12l5.5 5.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 2 8.2M4 4v6h6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 11V5h6l10 10-5 5L4 11Z"/><circle cx="8.2" cy="8.8" r="1.2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.5v.1"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V3.5Z"/><path d="M14 3.5v4h4M9 12h6m-6 4h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-35 12 12)"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><path d="M5 19c1.2-4 3.8-6.4 7-7.8M11 5l2 3.6 4.2.7-3 3 .7 4.2-3.9-2-3.9 2 .7-4.2-3-3 4.2-.7L11 5Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="LME Studio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42">
+            <path d="M21 2.8 36.5 11.7v18.6L21 39.2 5.5 30.3V11.7L21 2.8Z" fill="#c9f45f"/>
+            <path d="M21 12v8m0 0-7 4m7-4 7 4" fill="none" stroke="#0d1a2b" stroke-width="2.1" stroke-linecap="round"/>
+            <circle cx="21" cy="11.5" r="2.6" fill="#0d1a2b"/>
+            <circle cx="13.7" cy="24.5" r="2.6" fill="#0d1a2b"/>
+            <circle cx="28.3" cy="24.5" r="2.6" fill="#0d1a2b"/>
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-lme">LME</span><span class="brand-studio">Studio</span></span>
+        <span class="brand-tag">Substituent Workbench</span>
+      </div>
+
+      <nav class="topnav" aria-label="主导航">
+        <button type="button" class="nav-link is-active" id="nav-workbench">工作台</button>
+        <button type="button" class="nav-link" id="nav-workflow">工作流 YAML</button>
+        <button type="button" class="nav-link" id="nav-run">运行中心<span class="nav-badge" id="run-nav-badge" hidden></span></button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="runner-pill" id="runner-pill" title="查看或设置 LME 可执行文件">
+          <span class="runner-dot" id="runner-dot"></span>
+          <span id="runner-label">检测 LME…</span>
+        </button>
+        <button type="button" class="top-icon-btn" id="help-btn" aria-label="使用指南" title="使用指南">
+          <svg class="icon"><use href="#i-help"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Molecular edit workspace <span class="eyebrow-rule"></span> <span>LME / 01</span></p>
+        <h1 id="page-title">分子取代基工作台</h1>
+        <p class="intro-sub">选定一个化学键，让一系列取代基变成可预览、可运行的 LME 组合工作流。</p>
+      </div>
+      <label class="project-name-field" for="project-name">
+        <span>项目名称 <em>PROJECT</em></span>
+        <input id="project-name" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="为这个设计起个名字">
+      </label>
+    </section>
+
+    <section class="workspace-grid" aria-label="取代基设计工作台">
+      <aside class="panel molecule-panel" aria-labelledby="sites-panel-title">
+        <div class="panel-head">
+          <span class="step-no">01</span>
+          <div class="panel-heading">
+            <h2 id="sites-panel-title">分子与位点</h2>
+            <p>载入骨架，定义要替换的化学键</p>
+          </div>
+        </div>
+
+        <div class="molecule-box" id="molecule-box">
+          <div class="molecule-top">
+            <span class="micro-label">Starting molecule</span>
+            <button type="button" class="text-btn" id="sample-btn" title="重新载入对乙酰氨基酚示例">载入示例</button>
+          </div>
+          <div class="molecule-identity">
+            <div class="molecule-glyph" aria-hidden="true">
+              <span class="glyph-ring"></span><span class="glyph-dot"></span>
+            </div>
+            <div class="molecule-names">
+              <strong id="mol-title">正在载入示例…</strong>
+              <p id="mol-formula-line">C8H9NO2 · 0 个原子</p>
+            </div>
+          </div>
+          <div class="mol-stats">
+            <span><b id="mol-atoms">–</b> 原子</span>
+            <span><b id="mol-bonds">–</b> 化学键</span>
+            <span><b id="mol-source">示例</b></span>
+          </div>
+          <div class="molecule-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="upload-molecule-btn">
+              <svg class="icon"><use href="#i-upload"></use></svg>上传分子
+            </button>
+            <span class="format-hint">XYZ / LME</span>
+            <input type="file" id="molecule-file" accept=".xyz,.lme,.json,.yaml,.yml" hidden>
+          </div>
+        </div>
+
+        <div class="sites-header">
+          <div>
+            <span class="micro-label">Substitution sites</span>
+            <h3>取代位点 <span class="soft-count" id="site-count">0</span></h3>
+          </div>
+          <button type="button" class="mini-btn" id="add-site-btn">
+            <svg class="icon"><use href="#i-plus"></use></svg>添加位点
+          </button>
+        </div>
+
+        <div class="sites-body" id="sites-body" aria-live="polite"></div>
+
+        <div class="panel-footnote">
+          <svg class="icon"><use href="#i-info"></use></svg>
+          <span>中心原子保留；离去原子被取代基的连接原子替换。</span>
+        </div>
+      </aside>
+
+      <section class="panel viewer-panel" id="viewer-panel" aria-labelledby="viewer-title">
+        <div class="panel-head viewer-head">
+          <span class="step-no">02</span>
+          <div class="panel-heading">
+            <h2 id="viewer-title">三维预览</h2>
+            <p id="viewer-subtitle">正在准备分子视图</p>
+          </div>
+          <div class="viewer-actions">
+            <button type="button" class="viewer-tool" id="label-toggle-btn" aria-pressed="false" title="显示 / 隐藏原子编号">
+              <svg class="icon"><use href="#i-tag"></use></svg><span>原子标签</span>
+            </button>
+            <button type="button" class="viewer-tool" id="reset-view-btn" title="重置三维视角">
+              <svg class="icon"><use href="#i-reset"></use></svg><span>重置视角</span>
+            </button>
+          </div>
+        </div>
+        <div class="viewport" id="viewport">
+          <div class="viewer-pattern" aria-hidden="true"></div>
+          <div id="viewer" class="viewer-canvas" aria-label="可旋转的三维分子结构"></div>
+          <div class="viewer-pill" id="viewer-pill">Starting molecule</div>
+          <button type="button" class="viewer-return-btn" id="viewer-return-btn" hidden>
+            <svg class="icon"><use href="#i-arrow-left"></use></svg>返回编辑预览
+          </button>
+          <div class="viewer-notice" id="viewer-notice" role="status" hidden></div>
+          <div class="viewer-tip" id="viewer-tip" role="status" hidden></div>
+          <div class="viewer-empty" id="viewer-empty">
+            <span class="viewer-empty-ico"><svg class="icon"><use href="#i-atom"></use></svg></span>
+            <strong>等待一个分子</strong>
+            <p>拖入 XYZ 文件，或从左侧上传，开始三维设计。</p>
+          </div>
+          <div class="viewer-legend" aria-hidden="true">
+            <span><i style="--atom-color:#aab7c7"></i>C</span>
+            <span><i style="--atom-color:#f1f5fa"></i>H</span>
+            <span><i style="--atom-color:#f06464"></i>O</span>
+            <span><i style="--atom-color:#6689f0"></i>N</span>
+            <span><i style="--atom-color:#7bd487"></i>F</span>
+          </div>
+          <div class="viewer-badge" id="viewer-badge">– 原子</div>
+          <div class="drop-overlay" id="drop-overlay">
+            <span class="drop-ico"><svg class="icon"><use href="#i-upload"></use></svg></span>
+            <strong>释放文件以载入分子</strong>
+            <p>支持 XYZ、LME、JSON、YAML</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel library-panel" aria-labelledby="library-title">
+        <div class="panel-head">
+          <span class="step-no">03</span>
+          <div class="panel-heading">
+            <h2 id="library-title">取代基库</h2>
+            <p>点击卡片，为当前位点加入或移除取代基</p>
+          </div>
+          <button type="button" class="mini-btn mini-btn-light" id="import-sub-btn" title="导入自己的 LME 取代基文件">
+            <svg class="icon"><use href="#i-plus"></use></svg>导入
+          </button>
+          <input type="file" id="substituent-file" accept=".lme,.json,.yaml,.yml" multiple hidden>
+        </div>
+
+        <div class="active-site-banner" id="active-site-banner"></div>
+
+        <div class="library-tools">
+          <label class="search-box" for="library-search">
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <input id="library-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索名称、分子式或类别…">
+            <kbd>/</kbd>
+          </label>
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="按类别筛选取代基"></div>
+        </div>
+        <div class="library-meta" id="library-meta"></div>
+        <div class="library-grid" id="library-grid" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <section class="panel combos-panel" id="combos-panel" aria-labelledby="combos-title">
+      <div class="panel-head combos-head">
+        <div class="combos-heading">
+          <span class="step-no">04</span>
+          <div class="panel-heading">
+            <h2 id="combos-title">组合目录 <span class="count-pill" id="combo-count">0</span></h2>
+            <p>每一个组合都是一个可达的三维结构；点击卡片即可预览。</p>
+          </div>
+        </div>
+        <div class="combos-formula" id="combos-formula"></div>
+      </div>
+      <div id="combo-body" aria-live="polite"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span class="footer-brand"><i></i> LME Studio <span id="footer-version">v0.1</span></span>
+      <span>本地优先 · 分子与项目文件只在本机处理</span>
+      <button type="button" class="text-btn footer-link" id="footer-help-btn">使用指南</button>
+    </footer>
+  </main>
+
+  <section class="action-bar" id="action-bar" aria-label="导出与运行">
+    <div class="action-info">
+      <span class="action-signal" aria-hidden="true"><i></i></span>
+      <div>
+        <span class="micro-label">Ready to run</span>
+        <div class="action-summary">
+          <strong id="summary-count">正在准备…</strong>
+          <span id="summary-detail"></span>
+        </div>
+      </div>
+    </div>
+    <div class="action-buttons">
+      <button type="button" class="btn btn-bar-ghost" id="export-btn" disabled>
+        <svg class="icon"><use href="#i-download"></use></svg><span>下载工作流 <em>.zip</em></span>
+      </button>
+      <button type="button" class="btn btn-bar-primary" id="run-btn" disabled>
+        <svg class="icon"><use href="#i-play"></use></svg><span>运行并查看结果</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="modal-root" id="modal-root" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <section class="modal" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow" id="modal-kicker">LME Studio</p>
+          <h2 id="modal-title">标题</h2>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="关闭对话框">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </section>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="run-drawer" id="run-drawer" aria-labelledby="drawer-title" aria-hidden="true">
+    <header class="drawer-head">
+      <div>
+        <p class="eyebrow">LME Run Center</p>
+        <h2 id="drawer-title">运行中心</h2>
+      </div>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="关闭运行中心">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="run-drawer-body"></div>
+  </aside>
+
+  <script src="/static/vendor/3Dmol-min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
