@@ -223,7 +223,7 @@ PROJECT_README = """LME Studio project
 ==================
 
 Requirements
-  * LME (`lmers`): https://github.com/kb-38/LME
+  * LME (`lmers`): https://github.com/Minglab-BUCT/LME
   * OpenBabel 3 may be needed by LME for some file formats.
 
 Run from this folder

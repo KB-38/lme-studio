@@ -4,7 +4,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](#快速开始)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2d6a4f.svg)](LICENSE)
 
-> 面向 [LME](https://github.com/kb-38/LME) `Substituent` 流程的本地可视化取代基工作台：  
+> 面向 [LME](https://github.com/Minglab-BUCT/LME) `Substituent` 流程的本地可视化取代基工作台：<br>
 > **在三维结构上选位点、挑取代基、预览组合、导出工作流，并在本机运行 LME 查看结果。**
 
 LME 的工作流很强大，但手动编写 `IdMap` / `GroupMap`、逐个核对原子编号、维护 `.lme`
@@ -79,7 +79,7 @@ LME 的工作流很强大，但手动编写 `IdMap` / `GroupMap`、逐个核对�
 
 - Python **3.11+**
 - [PyYAML](https://pyyaml.org/) 6.0+（`pip install -e .` 自动安装）
-- 可选：来自 [kb-38/LME](https://github.com/kb-38/LME) 的 `lmers` / `lmers.exe`。  
+- 可选：来自 [Minglab-BUCT/LME](https://github.com/Minglab-BUCT/LME) 的 `lmers` / `lmers.exe`。
   只做预览和导出工作流时不需要它；要实际运行 LME 时才需要。
 
 Node.js 不是运行依赖，仅用于开发时的 JavaScript 语法检查。
@@ -349,5 +349,5 @@ python scripts/build_library.py
 本项目以 [MIT License](LICENSE) 发布。内置 3D 可视化使用 3Dmol.js 3.0.0（BSD-3-Clause），
 其完整许可与上游通知见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-特别感谢 [kb-38/LME](https://github.com/kb-38/LME) 提供的取代基工作流引擎，以及
+特别感谢 [Minglab-BUCT/LME](https://github.com/Minglab-BUCT/LME) 提供的取代基工作流引擎，以及
 [3Dmol.js](https://github.com/3dmol/3Dmol.js) 提供的浏览器分子可视化能力。

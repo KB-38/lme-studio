@@ -20,7 +20,7 @@ python -m compileall -q lme_studio
 
 No Node.js dependency is needed to run the app; Node is used only for the
 JavaScript syntax check. Live LME runs require the upstream `lmers` executable
-from <https://github.com/kb-38/LME>.
+from <https://github.com/Minglab-BUCT/LME>.
 
 ## Reporting issues
 
